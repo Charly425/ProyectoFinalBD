@@ -1,0 +1,77 @@
+@startuml 3NF
+
+hide circle
+skinparam linetype ortho
+skinparam nodesep 90      /' Aumenta la separación horizontal entre tablas '/
+skinparam ranksep 100     /' Aumenta la separación vertical entre tablas '/
+skinparam class {
+    BackgroundColor White
+    ArrowColor #333333
+    BorderColor #1E5199
+}
+
+' --- Definición de Entidades ---
+entity "categorias" as categorias {
+  * id_categoria : INT <<PK>>
+    --
+  * nombre : VARCHAR(50)
+    descripcion : TEXT
+}
+
+entity "productos" as productos {
+  * id_producto : INT <<PK>>
+    --
+  * id_categoria : INT <<FK>>
+  * nombre : VARCHAR(100)
+    descripcion : TEXT
+  * precio : DECIMAL(10,2)
+  * stock : INT
+}
+
+entity "clientes" as clientes {
+  * id_cliente : INT <<PK>>
+    --
+  * nombre : VARCHAR(100)
+  * correo : VARCHAR(100)
+    telefono : VARCHAR(20)
+    direccion : TEXT
+}
+
+entity "pedidos" as pedidos {
+  * id_pedido : INT <<PK>>
+    --
+  * id_cliente : INT <<FK>>
+  * fecha_pedido : DATETIME
+  * estado : ENUM(...)
+}
+
+entity "detalles_pedido" as detalles {
+  * id_detalle : INT <<PK>>
+    --
+  * id_pedido : INT <<FK>>
+  * id_producto : INT <<FK>>
+  * cantidad : INT
+  * precio_unitario : DECIMAL(10,2)
+}
+
+entity "reseñas" as resenas {
+  * id_reseña : INT <<PK>>
+    --
+  * id_producto : INT <<FK>>
+  * id_cliente : INT <<FK>>
+  * calificacion : INT
+    comentario : TEXT
+  * fecha : DATETIME
+}
+
+
+' Definición de sentidos para evitar que se encimen. 
+
+clientes ||-down-o{ pedidos : "1:N"
+categorias ||-down-o{ productos : "1:N"
+clientes ||-right-o{ resenas : "1:N"
+productos ||-left-o{ resenas : "1:N"
+pedidos ||-right-o{ detalles : "1:N"
+productos ||-left-o{ detalles : "1:N"
+
+@enduml
