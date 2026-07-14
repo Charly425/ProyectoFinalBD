@@ -1,0 +1,292 @@
+\documentclass[10pt, letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}\setlength{\headheight}{14pt}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{charter}
+\usepackage{float}
+\usepackage[autostyle=true]{csquotes}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{minted}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\alph{subsection}}
+
+\onehalfspacing
+\setlength{\parskip}{1em} 
+\setlength{\headheight}{14pt} 
+\pagestyle{plain} 
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{sqlstyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    language=SQL
+}
+\lstset{style=sqlstyle}
+
+
+
+\title{Documentación y reporte: Proyecto final bases de datos}
+\author{@Char[50] \textit{\textbf{Carlos T. Mendoza}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\newpage
+\section{Introduction}
+Se nos ha encomendado la tarea de crear una base de datos con la cual una pequeña tienda de productos electrónicos pueda gestionar todas sus operaciones. Las cuáles incluyen: 
+
+\begin{enumerate}
+    \item Gestionar los productos en \textit{Stock}.
+    \item Gestionar la información de los clientes.
+    \item Manejar pedidos.
+    \item Permitir reseñas.
+    \item Organizar productos por categoria.
+\end{enumerate}
+
+Además cuenta con restricciones fundamentales para evitar que se violen las reglas del negocio: 
+
+\begin{itemize}
+    \item Cada cliente puede realizar un máximo de 5 pedidos.
+    \item El \textit{Stock}  no puede ser negativo.
+    \item Solo se permiten reseñas de un cliente que haya comprado el prodcuto. 
+\end{itemize}
+
+    \subsection{Objetivos}
+    El producto final de este proyecto debe cumplir los siguientes objetivos: 
+
+    \begin{itemize}
+        \item Tener una base de datos relacional Normalizada(3FN)
+        \item Implementar 3 consultas y 8 procedimientos almacenados.
+        \item La base de datos debe estar optimizada mediante índices.
+        \item Debe validarse la efectividad de la base de datos mediante pruebas.  
+    \end{itemize}
+
+\newpage
+\section{Estructura general}
+
+    \subsection{Diagrama entidad relación (Workbench)}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=1\textwidth]{../resources/DEER.png}
+            \caption{Primer boceto entidad-relación.}
+            \label{fig:dia_eer}
+        \end{figure}
+
+        En este boceto podemos ver plasmadas las diversas entidades que nos van a permitir implementar cada una de las características fundamentales del negocio en cuestion, así como sus respetivas relaciones iniciales. Es importante mencionar que incluimos una tabla \textit{$Detalle\_Pedido$} para manejar de forma más eficiente la relación inherente entre el producto y su respectivo pedido. 
+
+        \subsection{Diagrama con la 3ra Forma Normal (UML)}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.9\textwidth]{../resources/3NF.png}
+            \caption{Diagrama UML Normalizado}
+            \label{fig:dia_uml}
+        \end{figure}
+
+        En este diagrama se puede apreciar un modelo endidad realción mucho más completo y adecuado a la normalzación seleccionada \enquote{\textbf{3FN}}. La cuál cumple con los siguientes puntos: 
+
+        \begin{enumerate}
+            \item Todas las tablas tienen una clave primaria atómica.
+            \item No hay dependencias transitivas.
+        \end{enumerate}
+    \subsection{Justificación}
+
+    Puesto que la implementación solicitada involucraba evitar cual quier tipo de redundancia, era crucial lograr un esquema lógico que mitigara cualquier tipo de anomalía durante la insercción, borrado y actualización de valores. Por lo cual era necesario integrar la \enquote{\textbf{Primer Forma Normal}} en el desarrollo de nuestra estructra. Además cada tabla debía estar definida mendiante campos atómicos, asegurando que cada columna tuviese un sólo valor correspondiente. Evitando por completo la multiplicidad de valores e integrando exitosamente la \enquote{\textbf{Segunda Forma Normal}}. Para al final de todo, obtener tablas en las cuales no existe nigún tipo de dependencia parcial, lo que nos garantiza que cada columna que no es una \enquote{llave} dependa enteramente de la clave primaria de su respectiva tabla. Finalizando así por integrar la \enquote{\textbf{Tercera Forma Normal}}.
+
+\section{Scrips SQL}
+    \subsection{Tablas e índices}
+        \inputminted{sql}{../sql_resources/poblacion_estructura/tablas_indices.sql}
+
+    \newpage
+    \subsection{Datos de prueba}
+        \inputminted{sql}{../sql_resources/poblacion_estructura/datos_prueba.sql}
+
+    \newpage
+    \subsection{Consultas y procedimientos}
+        \inputminted{sql}{../sql_resources/consultas_proce/procedimientos_consultas.sql}
+
+\newpage
+\section{Pruebas}
+    \subsection*{Top 5 Productos con Mejores Reseñas}
+    Mediante la ejecución de esta consulta se verífica que el sistema calcula correctamente los promedios en tiempo real basándose en las calificaciones atómicas de los clientes.
+
+    \begin{lstlisting}
+    SELECT * FROM vista_top5_roductos_resenas;
+    \end{lstlisting}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8 \textwidth]{../resources/prueba_a.png}
+        \caption{Resultado prueba A.}
+        \label{fig:test_a}
+    \end{figure}
+
+    \subsection*{Clientes con Pedidos Pendientes}
+    Aqui podemos validar que el sistema este excluyendo adecuadamente los pedidos dependiendo de su estado actual (``enviado'' o ``entregado'').
+
+    \begin{lstlisting}
+    SELECT * FROM vista_plientes_pedidos_pendientes LIMIT 3;
+    \end{lstlisting}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.9 \textwidth]{../resources/prueba_b.png}
+        \caption{Resultado prueba C.}
+        \label{fig:test_b}
+    \end{figure}
+
+
+    \newpage
+    \subsection*{Productos Disponibles}
+    Aqui podemos validar que el sistema este excluyendo adecuadamente los pedidos dependiendo de su estado actual (``enviado'' o ``entregado'').
+
+    \begin{lstlisting}
+    SELECT * FROM vista_productos_disponibles;
+    \end{lstlisting}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.8 \textwidth]{../resources/prueba_c.png}
+        \caption{Resultado prueba B.}
+        \label{fig:test_c}
+    \end{figure}
+
+    \newpage
+    \subsection*{Explicación de los índices creados y el impacto que tienen}
+    Para analizar el rendimiento, ejecutamos una consulta de prueba incluyendo el comando \texttt{EXPLAIN} para ilustrar el impacto postivo que tiene cada índice y porqué. 
+
+    \begin{itemize}
+        \item \textbf{\texttt{idx\_productos\_precio}}: 
+            \begin{lstlisting}
+                EXPLAIN SELECT id_producto, nombre, precio 
+                FROM Productos 
+                WHERE precio 
+                BETWEEN 5000.00 AND 15000.00;
+            \end{lstlisting}
+
+            Al momento de ejecutar dicha sentencia, el plan de ejección muestra en la columna \textit{type} el valor \textit{range} y en la columna \textit{key} confirma el uso del propio índice. Lo cuál significa que \textbf{MySQL} salta directamente a los bloques de memoria que contienen ese rango de precisos, evitando por completo un \textit{Full Table Scan}. Agilizando el filtrado durante tareas de búsqueda por rangos de presupuesto. 
+
+        \item \textbf{\texttt{idx\_pedidos\_fecha\_estado}}:
+            \begin{lstlisting}
+                EXPLAIN SELECT id_pedido, id_cliente, fecha_pedido, estado 
+                FROM Pedidos 
+                WHERE fecha_pedido >= '2026-07-01 00:00:00' 
+                AND fecha_pedido <= '2026-07-31 23:59:59' 
+                AND estado = 'entregado';
+            \end{lstlisting}
+
+            Al ser un índice compuesto, la estructura del arbol \textit{B-tree} del índice organiza primero por fecha y luego por estado. El \textbf{EXPLAIN} nos muestra en la columna \textit{rows} tan solo una fracción del total de la tabla, puesto que le motor descarta cualquier registro fuera del mes especificado y que no cumpla con la condición de estado. Todo esto reduce drásticamente el consumo de \textit{CPU}.
+
+        \item \textbf{\texttt{idx\_reseñas\_producto\_fecha}}:
+            \begin{lstlisting}
+                EXPLAIN SELECT id\_resena, calificacion, comentario, fecha
+                FROM Resenas 
+                WHERE id_producto = 1 
+                ORDER BY fecha DESC;
+            \end{lstlisting}
+
+            Esta es una de las optimizaciones más importantes. Sin este índice compuesto, al momento de utilizar un \textbf{ORDER BY}, la columna \textit{Extra} del \textbf{EXPLAIN} arrojaría un costoso \textit{Using Filesort} \enquote{Lo que significa que MySQL carga datos en la RAM para ordenarlos al vuelo}. Gracias al índice, los registros del producto ya se guardan físicamente ordenados por fecha en el almacenamiento principal, por lo que el \textit{filesort} desaparece por completo. Permitiendo que la vista de reseñas en el frontend cargue instantáneamente. 
+    \end{itemize}
+
+    \newpage
+    \subsection*{Pruebas de procedimientos almacenados}
+    Se diseñaron casos de prueba para validar que las reglas de negocio dispuestas mediante los \textit{Triggers} y \textit{Procedures}, los cuales protegen la integridad de la base de datos.
+
+    \begin{description}
+        \item[Escenario A: Intento de reseña sin haber comprado el producto] \hfill \\
+        \textbf{Acción:} El Cliente 3 intenta dejar una reseña para el Producto 14, el cual no ha comprado.\\
+        \textbf{Comando:} \texttt{CALL SP\_RegistrarReseña(14, 3, 5, 'Buen equipo');}\\
+        \textbf{Resultado:} El sistema bloquea la transacción. El Trigger detona el error capturado:
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.9 \textwidth]{../resources/resultado_a.png}
+            \caption{Resultado A.}
+            \label{fig:res_a}
+        \end{figure}
+
+        \item[Escenario B: Pedido exitoso con actualización de inventario] \hfill \\
+        \textbf{Acción:} El Cliente 1 compra 2 unidades del Producto 13 (Stock inicial: 100).\\
+        \textbf{Comando:} \texttt{CALL SP\_RegistrarPedido(1, 13, 2);}\\
+        \textbf{Resultado:} El pedido se registra como ``pendiente''. Al consultar el inventario, este se reduce automáticamente a 98 mediante la subrutina de actualización de stock.
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.6 \textwidth]{../resources/resultado_b1.png}
+            \caption{Resultado B1.}
+            \label{fig:res_b1}
+        \end{figure}
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.9 \textwidth]{../resources/resultado_b2.png}
+            \caption{Resultado B2.}
+            \label{fig:res_b2}
+        \end{figure}
+
+        \item[Escenario C: Bloqueo por falta de stock] \hfill \\
+        \textbf{Acción:} Un cliente intenta comprar 30 unidades del Producto 2 (Stock actual: 10).\\
+        \textbf{Comando:} \texttt{CALL SP\_RegistrarPedido(2, 2, 30);}\\
+        \textbf{Resultado:} La transacción falla de forma controlada lanzando el mensaje:
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.8 \textwidth]{../resources/resultado_c.png}
+            \caption{Resultado C.}
+            \label{fig:res_c}
+        \end{figure}
+    \end{description}
+
+\newpage
+\section{Propuestas de Mejora}
+Tras analizar profundamente el esquema actual, consideramos que podrían implementarse las siguentes optimizacioes de cara a un entorno de producción más amplio:
+
+\begin{enumerate}
+    \item \textbf{Nuevo Índice en} \texttt{Productos.stock}\textbf{:}
+
+    Algunas consultas, como la vista de productos disponibles, filtran constantemente mediante \texttt{WHERE stock > 0}. Por lo que agregar  un índice \texttt{INDEX idx\_stock (stock)} aceleraría la carga del catálogo en el frontend.
+    
+    \item \textbf{Particionamiento de la tabla \texttt{Pedidos}:}
+
+    Si pensamos a largo plazo, mantener el historial de años de compras en una sola tabla degradaría cada vez más las búsquedas. Por lo que sería conveniente implementar \textit{Table Partitioning} por año en la columna \texttt{fecha\_pedido} para aislar los datos históricos de los pedidos activos.
+    
+    \item \textbf{Índice de Texto Completo (Full-Text Search):}
+    
+    Realizar la implementación de un índice \texttt{FULLTEXT(nombre, descripcion)} dentro de la tabla \texttt{Productos} podría optimizar la barra de búsqueda de la tienda, permitiendo al usuario buscar por palabras clave \enquote{como: ``Laptop Intel''} de forma nativa sin usar costosos \texttt{LIKE '\%termino\%'}.
+\end{enumerate}
+
+
+\newpage
+\section{Conclusión}
+A lo largo de este trabajo hemos podido poner en prática todo nuestro conocimiento respecto a bases de datos y sistemas, para lograr construir un proyecto coherente y efectivo en función de los requisitos proporcionados. Además de los conocimentos previos, hemos adquirido nuevos gracias a la investicación referente a la optimización de la gestión de bases de datos. Con todo esto, nos queda bastante claro que todos y cada uno de los pequeños detalles que conforman este tipo de proyectos, tienen un peso enorme para la eficiencia y el correcto funcionamiento a nivel micro y macro de todo un sistema. 
+
+Sin lugar a duda, construir con detenimiento exahustivo y entender el porqué detrás de cada ínfima implementación, se convierte en un peso más sobre la balanza que se inclina hacia el éxito de cualquier proyecto. En cuestiones como esta no sólo determina la efectividad de las consultas o la integridad de los datos, asegura paso a paso que el sistema que se cree al rededor de la base de datos tenga los mejores cimientos posibles. Lo que más adelante constituirá un motivo más por el cuál el mercado debería preferir nuestro sistema por encima del resto. 
+
+En proyectos como éste y otros tantos, seguimos reconociendo el valor tan gigantezco del ingenio y la originalidad por encima de un entendimiento superficial y un pensamiento cuadrado. Con ansias de muchos más retos que pongan a prueba nuestras habilidades y conocimiento, esto es todo... Por ahora.  
+\end{document}

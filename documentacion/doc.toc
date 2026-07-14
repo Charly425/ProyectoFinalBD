@@ -1,0 +1,14 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {I}Introduction}{2}{}%
+\contentsline {subsection}{\numberline {a}Objetivos}{2}{}%
+\contentsline {section}{\numberline {II}Estructura general}{3}{}%
+\contentsline {subsection}{\numberline {a}Diagrama entidad relación (Workbench)}{3}{}%
+\contentsline {subsection}{\numberline {b}Diagrama con la 3ra Forma Normal (UML)}{4}{}%
+\contentsline {subsection}{\numberline {c}Justificación}{4}{}%
+\contentsline {section}{\numberline {III}Scrips SQL}{5}{}%
+\contentsline {subsection}{\numberline {a}Tablas e índices}{5}{}%
+\contentsline {subsection}{\numberline {b}Datos de prueba}{7}{}%
+\contentsline {subsection}{\numberline {c}Consultas y procedimientos}{10}{}%
+\contentsline {section}{\numberline {IV}Pruebas}{16}{}%
+\contentsline {section}{\numberline {V}Propuestas de Mejora}{20}{}%
+\contentsline {section}{\numberline {VI}Conclusión}{21}{}%

@@ -1,0 +1,82 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{DATABASE}\PYG{+w}{ }\PYG{k}{IF}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{EXISTS}\PYG{+w}{ }\PYG{n}{tienda\PYGZus{}electronica}\PYG{p}{;}
+\PYG{n}{USE}\PYG{+w}{ }\PYG{n}{tienda\PYGZus{}electronica}\PYG{p}{;}
+
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{TABLE}\PYG{+w}{ }\PYG{n}{Categorias}\PYG{+w}{ }\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}categoria}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{n}{AUTO\PYGZus{}INCREMENT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{nombre}\PYG{+w}{ }\PYG{n+nb}{VARCHAR}\PYG{p}{(}\PYG{l+m+mi}{50}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{descripcion}\PYG{+w}{ }\PYG{n+nb}{TEXT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{PK\PYGZus{}Categorias}\PYG{+w}{ }\PYG{k}{PRIMARY}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}categoria}\PYG{p}{),}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{UQ\PYGZus{}Categoria\PYGZus{}Nombre}\PYG{+w}{ }\PYG{k}{UNIQUE}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{nombre}\PYG{p}{)}
+\PYG{p}{)}\PYG{+w}{ }\PYG{n}{ENGINE}\PYG{o}{=}\PYG{n}{InnoDB}\PYG{p}{;}
+
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{TABLE}\PYG{+w}{ }\PYG{n}{Clientes}\PYG{+w}{ }\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}cliente}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{n}{AUTO\PYGZus{}INCREMENT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{nombre}\PYG{+w}{ }\PYG{n+nb}{VARCHAR}\PYG{p}{(}\PYG{l+m+mi}{100}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{correo}\PYG{+w}{ }\PYG{n+nb}{VARCHAR}\PYG{p}{(}\PYG{l+m+mi}{100}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{telefono}\PYG{+w}{ }\PYG{n+nb}{VARCHAR}\PYG{p}{(}\PYG{l+m+mi}{20}\PYG{p}{),}
+\PYG{+w}{    }\PYG{n}{direccion}\PYG{+w}{ }\PYG{n+nb}{TEXT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{PK\PYGZus{}Clientes}\PYG{+w}{ }\PYG{k}{PRIMARY}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}cliente}\PYG{p}{),}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{UQ\PYGZus{}Cliente\PYGZus{}Correo}\PYG{+w}{ }\PYG{k}{UNIQUE}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{correo}\PYG{p}{)}
+\PYG{p}{)}\PYG{+w}{ }\PYG{n}{ENGINE}\PYG{o}{=}\PYG{n}{InnoDB}\PYG{p}{;}
+
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{TABLE}\PYG{+w}{ }\PYG{n}{Productos}\PYG{+w}{ }\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}producto}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{n}{AUTO\PYGZus{}INCREMENT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}categoria}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{nombre}\PYG{+w}{ }\PYG{n+nb}{VARCHAR}\PYG{p}{(}\PYG{l+m+mi}{100}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{descripcion}\PYG{+w}{ }\PYG{n+nb}{TEXT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{precio}\PYG{+w}{ }\PYG{n+nb}{DECIMAL}\PYG{p}{(}\PYG{l+m+mi}{10}\PYG{p}{,}\PYG{l+m+mi}{2}\PYG{p}{)}\PYG{+w}{ }\PYG{n}{UNSIGNED}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{stock}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{n}{UNSIGNED}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{+w}{ }\PYG{k}{DEFAULT}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{PK\PYGZus{}Productos}\PYG{+w}{ }\PYG{k}{PRIMARY}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}producto}\PYG{p}{),}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{FK\PYGZus{}Productos\PYGZus{}Categorias}\PYG{+w}{ }\PYG{k}{FOREIGN}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}categoria}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{REFERENCES}\PYG{+w}{ }\PYG{n}{Categorias}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}categoria}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{DELETE}\PYG{+w}{ }\PYG{k}{RESTRICT}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{UPDATE}\PYG{+w}{ }\PYG{k}{CASCADE}
+\PYG{p}{)}\PYG{+w}{ }\PYG{n}{ENGINE}\PYG{o}{=}\PYG{n}{InnoDB}\PYG{p}{;}
+
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{TABLE}\PYG{+w}{ }\PYG{n}{Pedidos}\PYG{+w}{ }\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}pedido}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{n}{AUTO\PYGZus{}INCREMENT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}cliente}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{fecha\PYGZus{}pedido}\PYG{+w}{ }\PYG{n}{DATETIME}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{+w}{ }\PYG{k}{DEFAULT}\PYG{+w}{ }\PYG{k}{CURRENT\PYGZus{}TIMESTAMP}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{estado}\PYG{+w}{ }\PYG{n}{ENUM}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}pendiente\PYGZsq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}enviado\PYGZsq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}entregado\PYGZsq{}}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{+w}{ }\PYG{k}{DEFAULT}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}pendiente\PYGZsq{}}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{PK\PYGZus{}Pedidos}\PYG{+w}{ }\PYG{k}{PRIMARY}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}pedido}\PYG{p}{),}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{FK\PYGZus{}Pedidos\PYGZus{}Clientes}\PYG{+w}{ }\PYG{k}{FOREIGN}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}cliente}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{REFERENCES}\PYG{+w}{ }\PYG{n}{Clientes}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}cliente}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{DELETE}\PYG{+w}{ }\PYG{k}{RESTRICT}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{UPDATE}\PYG{+w}{ }\PYG{k}{CASCADE}
+\PYG{p}{)}\PYG{+w}{ }\PYG{n}{ENGINE}\PYG{o}{=}\PYG{n}{InnoDB}\PYG{p}{;}
+
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{TABLE}\PYG{+w}{ }\PYG{n}{Detalles\PYGZus{}Pedido}\PYG{+w}{ }\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}detalle}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{n}{AUTO\PYGZus{}INCREMENT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}pedido}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}producto}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{cantidad}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{n}{UNSIGNED}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{+w}{ }\PYG{k}{DEFAULT}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{precio\PYGZus{}unitario}\PYG{+w}{ }\PYG{n+nb}{DECIMAL}\PYG{p}{(}\PYG{l+m+mi}{10}\PYG{p}{,}\PYG{l+m+mi}{2}\PYG{p}{)}\PYG{+w}{ }\PYG{n}{UNSIGNED}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{PK\PYGZus{}Detalles\PYGZus{}Pedido}\PYG{+w}{ }\PYG{k}{PRIMARY}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}detalle}\PYG{p}{),}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{FK\PYGZus{}Detalles\PYGZus{}Pedidos}\PYG{+w}{ }\PYG{k}{FOREIGN}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}pedido}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{REFERENCES}\PYG{+w}{ }\PYG{n}{Pedidos}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}pedido}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{DELETE}\PYG{+w}{ }\PYG{k}{CASCADE}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{UPDATE}\PYG{+w}{ }\PYG{k}{CASCADE}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{FK\PYGZus{}Detalles\PYGZus{}Productos}\PYG{+w}{ }\PYG{k}{FOREIGN}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}producto}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{REFERENCES}\PYG{+w}{ }\PYG{n}{Productos}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}producto}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{DELETE}\PYG{+w}{ }\PYG{k}{RESTRICT}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{UPDATE}\PYG{+w}{ }\PYG{k}{CASCADE}
+\PYG{p}{)}\PYG{+w}{ }\PYG{n}{ENGINE}\PYG{o}{=}\PYG{n}{InnoDB}\PYG{p}{;}
+
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{TABLE}\PYG{+w}{ }\PYG{n}{Reseñas}\PYG{+w}{ }\PYG{p}{(}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}reseña}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{n}{AUTO\PYGZus{}INCREMENT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}producto}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{id\PYGZus{}cliente}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{calificacion}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{+w}{ }\PYG{n}{UNSIGNED}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{comentario}\PYG{+w}{ }\PYG{n+nb}{TEXT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{n}{fecha}\PYG{+w}{ }\PYG{n}{DATETIME}\PYG{+w}{ }\PYG{k}{NOT}\PYG{+w}{ }\PYG{k}{NULL}\PYG{+w}{ }\PYG{k}{DEFAULT}\PYG{+w}{ }\PYG{k}{CURRENT\PYGZus{}TIMESTAMP}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{PK\PYGZus{}Reseñas}\PYG{+w}{ }\PYG{k}{PRIMARY}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}reseña}\PYG{p}{),}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{FK\PYGZus{}Reseñas\PYGZus{}Productos}\PYG{+w}{ }\PYG{k}{FOREIGN}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}producto}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{REFERENCES}\PYG{+w}{ }\PYG{n}{Productos}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}producto}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{DELETE}\PYG{+w}{ }\PYG{k}{CASCADE}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{UPDATE}\PYG{+w}{ }\PYG{k}{CASCADE}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{FK\PYGZus{}Reseñas\PYGZus{}Clientes}\PYG{+w}{ }\PYG{k}{FOREIGN}\PYG{+w}{ }\PYG{k}{KEY}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}cliente}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{REFERENCES}\PYG{+w}{ }\PYG{n}{Clientes}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}cliente}\PYG{p}{)}
+\PYG{+w}{        }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{DELETE}\PYG{+w}{ }\PYG{k}{CASCADE}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{UPDATE}\PYG{+w}{ }\PYG{k}{CASCADE}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{CONSTRAINT}\PYG{+w}{ }\PYG{n}{CK\PYGZus{}Calificacion}\PYG{+w}{ }\PYG{k}{CHECK}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{calificacion}\PYG{+w}{ }\PYG{k}{BETWEEN}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{+w}{ }\PYG{k}{AND}\PYG{+w}{ }\PYG{l+m+mi}{5}\PYG{p}{)}
+\PYG{p}{)}\PYG{+w}{ }\PYG{n}{ENGINE}\PYG{o}{=}\PYG{n}{InnoDB}\PYG{p}{;}
+
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{INDEX}\PYG{+w}{ }\PYG{n}{idx\PYGZus{}productos\PYGZus{}precio}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{n}{Productos}\PYG{p}{(}\PYG{n}{precio}\PYG{p}{);}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{INDEX}\PYG{+w}{ }\PYG{n}{idx\PYGZus{}pedidos\PYGZus{}fecha\PYGZus{}estado}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{n}{Pedidos}\PYG{p}{(}\PYG{n}{fecha\PYGZus{}pedido}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{estado}\PYG{p}{);}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{INDEX}\PYG{+w}{ }\PYG{n}{idx\PYGZus{}reseñas\PYGZus{}producto\PYGZus{}fecha}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{n}{Reseñas}\PYG{p}{(}\PYG{n}{id\PYGZus{}producto}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{fecha}\PYG{p}{);}
+\end{MintedVerbatim}

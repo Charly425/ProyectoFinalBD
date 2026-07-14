@@ -3,6 +3,7 @@
 -- 1. Listar productos disponibles por categoría, ordenados por precio.
 CREATE OR REPLACE VIEW Vista_Productos_Disponibles AS 
 SELECT 
+    c.id_producto ID_producto,
     c.nombre Categoria, 
     p.nombre Producto, 
     p.precio Precio, 

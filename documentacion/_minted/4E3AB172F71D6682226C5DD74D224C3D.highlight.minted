@@ -1,0 +1,225 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} //Vistas// \PYGZhy{}\PYGZhy{}}
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} 1. Listar productos disponibles por categoría, ordenados por precio.}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{OR}\PYG{+w}{ }\PYG{k}{REPLACE}\PYG{+w}{ }\PYG{k}{VIEW}\PYG{+w}{ }\PYG{n}{Vista\PYGZus{}Productos\PYGZus{}Disponibles}\PYG{+w}{ }\PYG{k}{AS}\PYG{+w}{ }
+\PYG{k}{SELECT}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{k}{c}\PYG{p}{.}\PYG{n}{nombre}\PYG{+w}{ }\PYG{n}{Categoria}\PYG{p}{,}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{n}{p}\PYG{p}{.}\PYG{n}{nombre}\PYG{+w}{ }\PYG{n}{Producto}\PYG{p}{,}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{n}{p}\PYG{p}{.}\PYG{n}{precio}\PYG{+w}{ }\PYG{n}{Precio}\PYG{p}{,}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{n}{p}\PYG{p}{.}\PYG{n}{stock}\PYG{+w}{ }\PYG{n}{Unidades\PYGZus{}Disponibles}
+\PYG{k}{FROM}\PYG{+w}{ }\PYG{n}{Productos}\PYG{+w}{ }\PYG{n}{p}
+\PYG{k}{JOIN}\PYG{+w}{ }\PYG{n}{Categorias}\PYG{+w}{ }\PYG{k}{c}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{n}{p}\PYG{p}{.}\PYG{n}{id\PYGZus{}categoria}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k}{c}\PYG{p}{.}\PYG{n}{id\PYGZus{}categoria}\PYG{+w}{ }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Se realiza un JOIN (INNER JOIN) para encontrar una \PYGZsq{}coincidencia exacta\PYGZsq{} en ambas tablas. }
+\PYG{k}{WHERE}\PYG{+w}{ }\PYG{n}{p}\PYG{p}{.}\PYG{n}{stock}\PYG{+w}{ }\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{+w}{ }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Filtramos para obtener solo productos con almenos 1 pieza en Stock.}
+\PYG{k}{ORDER}\PYG{+w}{ }\PYG{k}{BY}\PYG{+w}{ }\PYG{k}{c}\PYG{p}{.}\PYG{n}{nombre}\PYG{+w}{ }\PYG{k}{ASC}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p}\PYG{p}{.}\PYG{n}{precio}\PYG{+w}{ }\PYG{k}{ASC}\PYG{p}{;}\PYG{+w}{ }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Ordenamos en sentido ascendente por el nombre del ciente y el precio del producto. }
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} 2. Mostrar clientes con pedidos pendientes y total de compras.}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{OR}\PYG{+w}{ }\PYG{k}{REPLACE}\PYG{+w}{ }\PYG{k}{VIEW}\PYG{+w}{ }\PYG{n}{Vista\PYGZus{}Clientes\PYGZus{}Pedidos\PYGZus{}Pendientes}\PYG{+w}{ }\PYG{k}{AS}
+\PYG{k}{SELECT}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{k}{c}\PYG{p}{.}\PYG{n}{id\PYGZus{}cliente}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{c}\PYG{p}{.}\PYG{n}{nombre}\PYG{+w}{ }\PYG{n}{Cliente}\PYG{p}{,}
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Solo suma cuando el estado del pedido se encuentra \PYGZsq{}pendiente\PYGZsq{}. }
+\PYG{+w}{    }\PYG{k}{SUM}\PYG{p}{(}\PYG{k}{CASE}\PYG{+w}{ }\PYG{k}{WHEN}\PYG{+w}{ }\PYG{n}{p}\PYG{p}{.}\PYG{n}{estado}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}pendiente\PYGZsq{}}\PYG{+w}{ }\PYG{k}{THEN}\PYG{+w}{ }\PYG{l+m+mi}{1}\PYG{+w}{ }\PYG{k}{ELSE}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{+w}{ }\PYG{k}{END}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{AS}\PYG{+w}{ }\PYG{n}{Pedidos\PYGZus{}Pendientes}\PYG{p}{,}
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Comprobación para valores nulos, devuelve 0 si la suma de los productos (cantidad * precio\PYGZus{}unitario) es NULL. }
+\PYG{+w}{    }\PYG{n}{IFNULL}\PYG{p}{(}\PYG{k}{SUM}\PYG{p}{(}\PYG{n}{dp}\PYG{p}{.}\PYG{n}{cantidad}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{n}{dp}\PYG{p}{.}\PYG{n}{precio\PYGZus{}unitario}\PYG{p}{),}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{AS}\PYG{+w}{ }\PYG{n}{Total\PYGZus{}Historico\PYGZus{}Compras}
+\PYG{k}{FROM}\PYG{+w}{ }\PYG{n}{Clientes}\PYG{+w}{ }\PYG{k}{c}
+\PYG{k}{JOIN}\PYG{+w}{ }\PYG{n}{Pedidos}\PYG{+w}{ }\PYG{n}{p}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{k}{c}\PYG{p}{.}\PYG{n}{id\PYGZus{}cliente}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p}\PYG{p}{.}\PYG{n}{id\PYGZus{}cliente}
+\PYG{k}{JOIN}\PYG{+w}{ }\PYG{n}{Detalles\PYGZus{}Pedido}\PYG{+w}{ }\PYG{n}{dp}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{n}{p}\PYG{p}{.}\PYG{n}{id\PYGZus{}pedido}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{dp}\PYG{p}{.}\PYG{n}{id\PYGZus{}pedido}
+\PYG{k}{GROUP}\PYG{+w}{ }\PYG{k}{BY}\PYG{+w}{ }\PYG{k}{c}\PYG{p}{.}\PYG{n}{id\PYGZus{}cliente}\PYG{p}{,}\PYG{+w}{ }\PYG{k}{c}\PYG{p}{.}\PYG{n}{nombre}\PYG{+w}{ }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Agrupamos según el ID de cliente y su nombre}
+\PYG{k}{HAVING}\PYG{+w}{ }\PYG{n}{Pedidos\PYGZus{}Pendientes}\PYG{+w}{ }\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Filtramos solo aquellos que tienen almenos un pedido pendiente. }
+
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} 3. Reporte de los 5 productos con mejor calificación promedio en reseñas.}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{OR}\PYG{+w}{ }\PYG{k}{REPLACE}\PYG{+w}{ }\PYG{k}{VIEW}\PYG{+w}{ }\PYG{n}{Vista\PYGZus{}Top5\PYGZus{}Productos\PYGZus{}Resenas}\PYG{+w}{ }\PYG{k}{AS}
+\PYG{k}{SELECT}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{n}{p}\PYG{p}{.}\PYG{n}{id\PYGZus{}producto}\PYG{p}{,}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{n}{p}\PYG{p}{.}\PYG{n}{nombre}\PYG{+w}{ }\PYG{k}{AS}\PYG{+w}{ }\PYG{n}{Producto}\PYG{p}{,}\PYG{+w}{ }
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Redondeamos el promedio de la calificación a dos decimales.}
+\PYG{+w}{    }\PYG{n}{ROUND}\PYG{p}{(}\PYG{k}{AVG}\PYG{p}{(}\PYG{n}{r}\PYG{p}{.}\PYG{n}{calificacion}\PYG{p}{),}\PYG{+w}{ }\PYG{l+m+mi}{2}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{AS}\PYG{+w}{ }\PYG{n}{Calificacion\PYGZus{}Promedio}\PYG{p}{,}
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Contamos el total de reseñas.  }
+\PYG{+w}{    }\PYG{k}{COUNT}\PYG{p}{(}\PYG{n}{r}\PYG{p}{.}\PYG{n}{id\PYGZus{}reseña}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{AS}\PYG{+w}{ }\PYG{n}{Total\PYGZus{}Reseñas}
+\PYG{k}{FROM}\PYG{+w}{ }\PYG{n}{Productos}\PYG{+w}{ }\PYG{n}{p}
+\PYG{k}{JOIN}\PYG{+w}{ }\PYG{n}{Reseñas}\PYG{+w}{ }\PYG{n}{r}\PYG{+w}{ }\PYG{k}{ON}\PYG{+w}{ }\PYG{n}{p}\PYG{p}{.}\PYG{n}{id\PYGZus{}producto}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{r}\PYG{p}{.}\PYG{n}{id\PYGZus{}producto}
+\PYG{k}{GROUP}\PYG{+w}{ }\PYG{k}{BY}\PYG{+w}{ }\PYG{n}{p}\PYG{p}{.}\PYG{n}{id\PYGZus{}producto}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p}\PYG{p}{.}\PYG{n}{nombre}\PYG{+w}{ }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Agrupados por ID y nombre del producto }
+\PYG{k}{ORDER}\PYG{+w}{ }\PYG{k}{BY}\PYG{+w}{ }\PYG{n}{Calificacion\PYGZus{}Promedio}\PYG{+w}{ }\PYG{k}{DESC}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{Total\PYGZus{}Reseñas}\PYG{+w}{ }\PYG{k}{DESC}\PYG{+w}{ }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Ordenados por el promedio de calificación y el total de reseñas de forma descendente. }
+\PYG{k}{LIMIT}\PYG{+w}{ }\PYG{l+m+mi}{5}\PYG{p}{;}\PYG{+w}{ }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Marcamos un límite de 5 productos a mostrar. }
+
+
+
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} //Procedimientos// \PYGZhy{}\PYGZhy{}}
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} 1. Registrar un nuevo pedido (verificando límite de 5 pendientes y stock).}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DROP}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{k}{IF}\PYG{+w}{ }\PYG{k}{EXISTS}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}RegistrarPedido}\PYG{o}{`//}\PYG{+w}{ }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Comprobación general para evitar errores de creación (NOTA: Esto implicaría borrar un procedimento anterior para reemplazarlo con este)}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}RegistrarPedido}\PYG{o}{`}\PYG{p}{(}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}cliente}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}producto}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}cantidad}\PYG{+w}{ }\PYG{n+nb}{INT}
+\PYG{p}{)}
+\PYG{k}{BEGIN}
+\PYG{+w}{    }\PYG{k}{DECLARE}\PYG{+w}{ }\PYG{n}{v\PYGZus{}pedidos\PYGZus{}pendientes}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{DECLARE}\PYG{+w}{ }\PYG{n}{v\PYGZus{}stock\PYGZus{}actual}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{DECLARE}\PYG{+w}{ }\PYG{n}{v\PYGZus{}precio\PYGZus{}unitario}\PYG{+w}{ }\PYG{n+nb}{DECIMAL}\PYG{p}{(}\PYG{l+m+mi}{10}\PYG{p}{,}\PYG{l+m+mi}{2}\PYG{p}{);}
+\PYG{+w}{    }\PYG{k}{DECLARE}\PYG{+w}{ }\PYG{n}{v\PYGZus{}id\PYGZus{}pedido}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Verifica la cantidad de pedidos pendientes del cliente.}
+\PYG{+w}{    }\PYG{k}{SELECT}\PYG{+w}{ }\PYG{k}{COUNT}\PYG{p}{(}\PYG{o}{*}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{INTO}\PYG{+w}{ }\PYG{n}{v\PYGZus{}pedidos\PYGZus{}pendientes}
+\PYG{+w}{    }\PYG{k}{FROM}\PYG{+w}{ }\PYG{n}{Pedidos}
+\PYG{+w}{    }\PYG{k}{WHERE}\PYG{+w}{ }\PYG{n}{id\PYGZus{}cliente}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}cliente}\PYG{+w}{ }\PYG{k}{AND}\PYG{+w}{ }\PYG{n}{estado}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}pendiente\PYGZsq{}}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{k}{IF}\PYG{+w}{ }\PYG{n}{v\PYGZus{}pedidos\PYGZus{}pendientes}\PYG{+w}{ }\PYG{o}{\PYGZgt{}=}\PYG{+w}{ }\PYG{l+m+mi}{5}\PYG{+w}{ }\PYG{k}{THEN}
+\PYG{+w}{        }\PYG{n}{SIGNAL}\PYG{+w}{ }\PYG{k}{SQLSTATE}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}45000\PYGZsq{}}\PYG{+w}{ }\PYG{k}{SET}\PYG{+w}{ }\PYG{k}{MESSAGE\PYGZus{}TEXT}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}Error: El cliente ya tiene el máximo de 5 pedidos pendientes.\PYGZsq{}}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{END}\PYG{+w}{ }\PYG{k}{IF}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Verifica el stock y obtiene el precio del producto. }
+\PYG{+w}{    }\PYG{k}{SELECT}\PYG{+w}{ }\PYG{n}{stock}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{precio}\PYG{+w}{ }\PYG{k}{INTO}\PYG{+w}{ }\PYG{n}{v\PYGZus{}stock\PYGZus{}actual}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{v\PYGZus{}precio\PYGZus{}unitario}
+\PYG{+w}{    }\PYG{k}{FROM}\PYG{+w}{ }\PYG{n}{Productos}\PYG{+w}{ }\PYG{k}{WHERE}\PYG{+w}{ }\PYG{n}{id\PYGZus{}producto}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}producto}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{k}{IF}\PYG{+w}{ }\PYG{n}{v\PYGZus{}stock\PYGZus{}actual}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n}{p\PYGZus{}cantidad}\PYG{+w}{ }\PYG{k}{THEN}
+\PYG{+w}{        }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Mensaje de error y señal de paro total para el sistema. }
+\PYG{+w}{        }\PYG{n}{SIGNAL}\PYG{+w}{ }\PYG{k}{SQLSTATE}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}45000\PYGZsq{}}\PYG{+w}{ }\PYG{k}{SET}\PYG{+w}{ }\PYG{k}{MESSAGE\PYGZus{}TEXT}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}Error: Stock insuficiente para el producto solicitado.\PYGZsq{}}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{END}\PYG{+w}{ }\PYG{k}{IF}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Inserción del pedido}
+\PYG{+w}{    }\PYG{k}{INSERT}\PYG{+w}{ }\PYG{k}{INTO}\PYG{+w}{ }\PYG{n}{Pedidos}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}cliente}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{fecha\PYGZus{}pedido}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{estado}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{VALUES}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{p\PYGZus{}id\PYGZus{}cliente}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{NOW}\PYG{p}{(),}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}pendiente\PYGZsq{}}\PYG{p}{);}
+\PYG{+w}{    }\PYG{k}{SET}\PYG{+w}{ }\PYG{n}{v\PYGZus{}id\PYGZus{}pedido}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{LAST\PYGZus{}INSERT\PYGZus{}ID}\PYG{p}{();}
+
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Inserción del detalle}
+\PYG{+w}{    }\PYG{k}{INSERT}\PYG{+w}{ }\PYG{k}{INTO}\PYG{+w}{ }\PYG{n}{Detalles\PYGZus{}Pedido}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}pedido}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{id\PYGZus{}producto}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{cantidad}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{precio\PYGZus{}unitario}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{VALUES}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{v\PYGZus{}id\PYGZus{}pedido}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}producto}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p\PYGZus{}cantidad}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{v\PYGZus{}precio\PYGZus{}unitario}\PYG{p}{);}
+
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Se actualiza el stock mandando a llamar la Routine correpondiente. }
+\PYG{+w}{    }\PYG{k}{CALL}\PYG{+w}{ }\PYG{n}{SP\PYGZus{}ActualizarStock}\PYG{p}{(}\PYG{n}{p\PYGZus{}id\PYGZus{}producto}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p\PYGZus{}cantidad}\PYG{p}{);}
+\PYG{k}{END}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{p}{;}
+
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} 2. Registrar una reseña.}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DROP}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{k}{IF}\PYG{+w}{ }\PYG{k}{EXISTS}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}RegistrarReseña}\PYG{o}{`//}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}RegistrarReseña}\PYG{o}{`}\PYG{p}{(}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}producto}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}cliente}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}calificacion}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}comentario}\PYG{+w}{ }\PYG{n+nb}{TEXT}
+\PYG{p}{)}
+\PYG{k}{BEGIN}
+\PYG{+w}{    }\PYG{k}{INSERT}\PYG{+w}{ }\PYG{k}{INTO}\PYG{+w}{ }\PYG{n}{Reseñas}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}producto}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{id\PYGZus{}cliente}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{calificacion}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{comentario}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{fecha}\PYG{p}{)}
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{} El Trigger \PYGZsq{}Before\PYGZus{}Insert\PYGZus{}Reseña\PYGZsq{} validará automáticamente si el cliente compró el producto.}
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{} Si no lo compró, el trigger abortará el INSERT automáticamente lanzando un error 45000.}
+\PYG{+w}{    }\PYG{k}{VALUES}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{p\PYGZus{}id\PYGZus{}producto}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}cliente}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p\PYGZus{}calificacion}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p\PYGZus{}comentario}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{NOW}\PYG{p}{());}
+\PYG{k}{END}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{p}{;}
+
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} 3. Actualizar el stock de un producto después de un pedido.}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DROP}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{k}{IF}\PYG{+w}{ }\PYG{k}{EXISTS}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}ActualizarStock}\PYG{o}{`//}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}ActualizarStock}\PYG{o}{`}\PYG{p}{(}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}producto}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}cantidad\PYGZus{}restar}\PYG{+w}{ }\PYG{n+nb}{INT}
+\PYG{p}{)}
+\PYG{k}{BEGIN}
+\PYG{+w}{    }\PYG{k}{UPDATE}\PYG{+w}{ }\PYG{n}{Productos}
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} El Stock se reduce X cantidad según el pedido del producto realizado.}
+\PYG{+w}{    }\PYG{k}{SET}\PYG{+w}{ }\PYG{n}{stock}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{stock}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n}{p\PYGZus{}cantidad\PYGZus{}restar}
+\PYG{+w}{    }\PYG{k}{WHERE}\PYG{+w}{ }\PYG{n}{id\PYGZus{}producto}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}producto}\PYG{p}{;}
+\PYG{k}{END}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{p}{;}
+
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} 4. Cambiar el estado de un pedido.}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DROP}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{k}{IF}\PYG{+w}{ }\PYG{k}{EXISTS}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}CambiarEstadoPedido}\PYG{o}{`//}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}CambiarEstadoPedido}\PYG{o}{`}\PYG{p}{(}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}pedido}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}nuevo\PYGZus{}estado}\PYG{+w}{ }\PYG{n}{ENUM}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}pendiente\PYGZsq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}enviado\PYGZsq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}entregado\PYGZsq{}}\PYG{p}{)}
+\PYG{p}{)}
+\PYG{k}{BEGIN}
+\PYG{+w}{    }\PYG{k}{UPDATE}\PYG{+w}{ }\PYG{n}{Pedidos}
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Definimos el estado según sea el caso. }
+\PYG{+w}{    }\PYG{k}{SET}\PYG{+w}{ }\PYG{n}{estado}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}nuevo\PYGZus{}estado}
+\PYG{+w}{    }\PYG{k}{WHERE}\PYG{+w}{ }\PYG{n}{id\PYGZus{}pedido}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}pedido}\PYG{p}{;}
+\PYG{k}{END}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{p}{;}
+
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} 5. Eliminar reseñas de un producto específico.}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DROP}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{k}{IF}\PYG{+w}{ }\PYG{k}{EXISTS}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}EliminarReseñasProducto}\PYG{o}{`//}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}EliminarReseñasProducto}\PYG{o}{`}\PYG{p}{(}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}producto}\PYG{+w}{ }\PYG{n+nb}{INT}
+\PYG{p}{)}
+\PYG{k}{BEGIN}
+\PYG{+w}{    }\PYG{k}{DELETE}\PYG{+w}{ }\PYG{k}{FROM}\PYG{+w}{ }\PYG{n}{Reseñas}\PYG{+w}{ }\PYG{k}{WHERE}\PYG{+w}{ }\PYG{n}{id\PYGZus{}producto}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}producto}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{SELECT}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}Reseñas eliminadas. El promedio se actualizará en las consultas dinámicas.\PYGZsq{}}\PYG{+w}{ }\PYG{k}{AS}\PYG{+w}{ }\PYG{n}{Resultado}\PYG{p}{;}
+\PYG{k}{END}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{p}{;}
+
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} 6. Agregar un nuevo producto verificando duplicados.}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DROP}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{k}{IF}\PYG{+w}{ }\PYG{k}{EXISTS}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}AgregarProducto}\PYG{o}{`//}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}AgregarProducto}\PYG{o}{`}\PYG{p}{(}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}categoria}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}nombre}\PYG{+w}{ }\PYG{n+nb}{VARCHAR}\PYG{p}{(}\PYG{l+m+mi}{100}\PYG{p}{),}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}descripcion}\PYG{+w}{ }\PYG{n+nb}{TEXT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}precio}\PYG{+w}{ }\PYG{n+nb}{DECIMAL}\PYG{p}{(}\PYG{l+m+mi}{10}\PYG{p}{,}\PYG{l+m+mi}{2}\PYG{p}{),}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}stock}\PYG{+w}{ }\PYG{n+nb}{INT}
+\PYG{p}{)}
+\PYG{k}{BEGIN}
+\PYG{+w}{    }\PYG{k}{DECLARE}\PYG{+w}{ }\PYG{n}{v\PYGZus{}existe}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Se relaliza un conteo de productos para posteriormente validar si se intenta agregar un producto ya existente. }
+\PYG{+w}{    }\PYG{k}{SELECT}\PYG{+w}{ }\PYG{k}{COUNT}\PYG{p}{(}\PYG{o}{*}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{INTO}\PYG{+w}{ }\PYG{n}{v\PYGZus{}existe}
+\PYG{+w}{    }\PYG{k}{FROM}\PYG{+w}{ }\PYG{n}{Productos}
+\PYG{+w}{    }\PYG{k}{WHERE}\PYG{+w}{ }\PYG{n}{nombre}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}nombre}\PYG{+w}{ }\PYG{k}{AND}\PYG{+w}{ }\PYG{n}{id\PYGZus{}categoria}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}categoria}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Señal de error y paro total de la Routine si el producto existe. }
+\PYG{+w}{    }\PYG{k}{IF}\PYG{+w}{ }\PYG{n}{v\PYGZus{}existe}\PYG{+w}{ }\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{l+m+mi}{0}\PYG{+w}{ }\PYG{k}{THEN}
+\PYG{+w}{        }\PYG{n}{SIGNAL}\PYG{+w}{ }\PYG{k}{SQLSTATE}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}45000\PYGZsq{}}\PYG{+w}{ }\PYG{k}{SET}\PYG{+w}{ }\PYG{k}{MESSAGE\PYGZus{}TEXT}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}Error: Ya existe un producto con ese nombre en esta categoría.\PYGZsq{}}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{END}\PYG{+w}{ }\PYG{k}{IF}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Si no es el caso se realiza la inserción del producto. }
+\PYG{+w}{    }\PYG{k}{INSERT}\PYG{+w}{ }\PYG{k}{INTO}\PYG{+w}{ }\PYG{n}{Productos}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{id\PYGZus{}categoria}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{nombre}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{descripcion}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{precio}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{stock}\PYG{p}{)}
+\PYG{+w}{    }\PYG{k}{VALUES}\PYG{+w}{ }\PYG{p}{(}\PYG{n}{p\PYGZus{}id\PYGZus{}categoria}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p\PYGZus{}nombre}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p\PYGZus{}descripcion}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p\PYGZus{}precio}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{p\PYGZus{}stock}\PYG{p}{);}
+\PYG{k}{END}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{p}{;}
+
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{}7. Actualizar la información de un cliente.}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DROP}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{k}{IF}\PYG{+w}{ }\PYG{k}{EXISTS}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}ActualizarCliente}\PYG{o}{`//}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}ActualizarCliente}\PYG{o}{`}\PYG{p}{(}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}cliente}\PYG{+w}{ }\PYG{n+nb}{INT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}nueva\PYGZus{}direccion}\PYG{+w}{ }\PYG{n+nb}{TEXT}\PYG{p}{,}
+\PYG{+w}{    }\PYG{k}{IN}\PYG{+w}{ }\PYG{n}{p\PYGZus{}nuevo\PYGZus{}telefono}\PYG{+w}{ }\PYG{n+nb}{VARCHAR}\PYG{p}{(}\PYG{l+m+mi}{20}\PYG{p}{)}
+\PYG{p}{)}
+\PYG{k}{BEGIN}
+\PYG{+w}{    }\PYG{k}{UPDATE}\PYG{+w}{ }\PYG{n}{Clientes}
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Actualizamos el nuevo valor de los atributos del cliente. }
+\PYG{+w}{    }\PYG{k}{SET}\PYG{+w}{ }\PYG{n}{direccion}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}nueva\PYGZus{}direccion}\PYG{p}{,}\PYG{+w}{ }\PYG{n}{telefono}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}nuevo\PYGZus{}telefono}
+\PYG{+w}{    }\PYG{k}{WHERE}\PYG{+w}{ }\PYG{n}{id\PYGZus{}cliente}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n}{p\PYGZus{}id\PYGZus{}cliente}\PYG{p}{;}
+\PYG{k}{END}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{p}{;}
+
+
+\PYG{c+c1}{\PYGZhy{}\PYGZhy{} 8. Generar un reporte de productos con stock bajo (\PYGZlt{} 5 unidades).}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DROP}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{k}{IF}\PYG{+w}{ }\PYG{k}{EXISTS}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}ReporteStockBajo}\PYG{o}{`//}
+\PYG{k}{CREATE}\PYG{+w}{ }\PYG{k}{PROCEDURE}\PYG{+w}{ }\PYG{o}{`}\PYG{n}{SP\PYGZus{}ReporteStockBajo}\PYG{o}{`}\PYG{p}{()}
+\PYG{k}{BEGIN}
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Tomamos toda la información relevante del producto. }
+\PYG{+w}{    }\PYG{k}{SELECT}\PYG{+w}{ }
+\PYG{+w}{        }\PYG{n}{id\PYGZus{}producto}\PYG{p}{,}\PYG{+w}{ }
+\PYG{+w}{        }\PYG{n}{nombre}\PYG{+w}{ }\PYG{k}{AS}\PYG{+w}{ }\PYG{n}{Producto}\PYG{p}{,}\PYG{+w}{ }
+\PYG{+w}{        }\PYG{n}{stock}\PYG{+w}{ }\PYG{k}{AS}\PYG{+w}{ }\PYG{n}{Unidades\PYGZus{}Disponibles}\PYG{p}{,}\PYG{+w}{ }
+\PYG{+w}{        }\PYG{n}{precio}
+\PYG{+w}{    }\PYG{k}{FROM}\PYG{+w}{ }\PYG{n}{Productos}
+\PYG{+w}{    }\PYG{c+c1}{\PYGZhy{}\PYGZhy{}\PYGZgt{} Filtramos aquellos que tengan menos de 5 piezas en Stock. }
+\PYG{+w}{    }\PYG{k}{WHERE}\PYG{+w}{ }\PYG{n}{stock}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{l+m+mi}{5}
+\PYG{+w}{    }\PYG{k}{ORDER}\PYG{+w}{ }\PYG{k}{BY}\PYG{+w}{ }\PYG{n}{stock}\PYG{+w}{ }\PYG{k}{ASC}\PYG{p}{;}
+\PYG{k}{END}\PYG{+w}{ }\PYG{o}{//}
+\PYG{k}{DELIMITER}\PYG{+w}{ }\PYG{p}{;}
+\end{MintedVerbatim}
